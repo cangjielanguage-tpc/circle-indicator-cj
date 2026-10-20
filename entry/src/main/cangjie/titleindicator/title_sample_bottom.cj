@@ -53,7 +53,7 @@ public class TitlesSampleBottom {
   }
 
   func calcText(text: String): String {
-    var arr: Array<String> = Array<String>(20, item: text)
+    var arr: Array<String> = Array<String>(20, repeat: text)
     return String.join(arr)
   }
 }

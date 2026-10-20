@@ -105,9 +105,9 @@ public class BadgeFixTabsIndicator {
     }
     
     func calOffsetX(): Array<Float64> {
-        var badgeOffsetX: Array<Float64> = Array<Float64>(this.model.getXBadgeRules().size, item: 0.0)
+        var badgeOffsetX: Array<Float64> = Array<Float64>(this.model.getXBadgeRules().size, repeat: 0.0)
         if (this.model.getXBadgeRules().size != 0) {
-            badgeOffsetX = Array<Float64>(this.model.getXBadgeRules().size, item: 0.0 )
+            badgeOffsetX = Array<Float64>(this.model.getXBadgeRules().size, repeat: 0.0 )
             for (i in 0..this.model.getXBadgeRules().size) {
                 let badgeRule = this.model.getXBadgeRules()[i]
 
@@ -130,7 +130,7 @@ public class BadgeFixTabsIndicator {
     }
 
     func calOffsetY(): Array<Float64> {
-        let badgeOffsetY: Array<Float64> = Array<Float64>(this.model.getYBadgeRules().size, item: 0.0)
+        let badgeOffsetY: Array<Float64> = Array<Float64>(this.model.getYBadgeRules().size, repeat: 0.0)
         for (i in 0..this.model.getYBadgeRules().size) {
             let yBadgeRules = this.model.getYBadgeRules()[i]
 
@@ -152,12 +152,12 @@ public class BadgeFixTabsIndicator {
 
     protected override func aboutToAppear() : Unit {
         let displayClass: Display = getDefaultDisplaySync()
-        let displayW = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        let displayW = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         if(this.model.getItemWidths().size < this.titles.size) {
-            this.model.setItemWidths(Array<Float64>(this.titles.size, item: displayW / Float64(this.titles.size)) )
+            this.model.setItemWidths(Array<Float64>(this.titles.size, repeat: displayW / Float64(this.titles.size)) )
         }
         if(this.model.getBadgeTypes().size < this.titles.size) {
-            this.model.setBadgeTypes(Array<BadgeType>(this.titles.size, item: BadgeType.NONE))
+            this.model.setBadgeTypes(Array<BadgeType>(this.titles.size, repeat: BadgeType.NONE))
         }
         this.badgeType = this.model.getBadgeTypes()
         this.model.setOnPageTouchListener({event: TouchEvent, currentIndex: Int64 =>

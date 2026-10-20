@@ -55,7 +55,7 @@ public class ColorGradient {
         let stepRGB: Array<Int64> = [diffRGB[0] / steps, diffRGB[1] / steps, diffRGB[2] / steps]
 
         for (i in 0..steps) {
-            gradientColors.append(
+            gradientColors.add(
                 Color(
                     rgb(
                         Int64(min(255.0, max(0.0, Float64(startRGB[0] + i * stepRGB[0])))),

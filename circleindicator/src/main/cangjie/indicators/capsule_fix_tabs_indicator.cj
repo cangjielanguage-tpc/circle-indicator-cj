@@ -44,7 +44,7 @@ public class CapsuleFixTabsIndicator {
                 fontColor: this.model.getUnselectedTextColor(),
                 isCenterView: false
             )
-            this.tabs.append(temp)
+            this.tabs.add(temp)
         }
     }
 

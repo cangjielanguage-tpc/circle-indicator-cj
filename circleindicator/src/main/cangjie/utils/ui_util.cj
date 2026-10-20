@@ -17,7 +17,7 @@ extend Float64 {
 
 
 public func evaluateTextHeight(fontSize: Float64): Float64 {
-    if (fontSize == Float64.NaN || fontSize < 0.0) {
+    if (fontSize.isNaN() || fontSize < 0.0) {
         return 0.0
     }
     if (fontSize == 0.0) {

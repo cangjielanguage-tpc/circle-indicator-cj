@@ -3,7 +3,6 @@
  */
 package circleindicator.indicators
 
-import ohos.state_manage.*
 import ohos.state_macro_manage.*
 
 @Component
@@ -54,6 +53,7 @@ public class SpringScrollTabsIndicator {
     }
 
     func computeWidth(itemIdx: Int64, onOffset!: Bool = false) {
+        Hilog.error(0,"","1---${onOffset}")
         var width = 0.0
         width = this.model.getHeight()
         if (this.indicatorOffset > 0.0 && itemIdx > 0) {
@@ -203,14 +203,14 @@ public class SpringScrollTabsIndicator {
 
                     if (this.model.getHeight() != 0.0) {
                         Stack(Alignment.Center) {
-//                             Path().width("100%").height("100%")
-//                            .commands(
-//                               "M" + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 +
-//                               " L" + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 - this.comBelzierCircle(this.itemIndex, false) / 2)*3.25 +
-//                               " Q" + (this.computeWidth(this.itemIndex) / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 - this.comBelzierCircle(this.itemIndex, true) / 2)*3.25 +
-//                               " L" + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 + this.comBelzierCircle(this.itemIndex, true) / 2)*3.25 +
-//                               " Q" + (this.computeWidth(this.itemIndex) / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 + this.comBelzierCircle(this.itemIndex, false) / 2)*3.25 + " Z")
-//                               .fill(this.model.getSpringColor())
+                             Path().width(100.percent).height(100.percent)
+                            .commands(
+                               "M" + ((this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0)*3.25).toString() +
+                               " L" + ((this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0 - this.comBelzierCircle(this.itemIndex, false) / 2.0)*3.25).toString() +
+                               " Q" + ((this.computeWidth(this.itemIndex) / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0 - this.comBelzierCircle(this.itemIndex, true) / 2.0)*3.25).toString() +
+                               " L" + ((this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0 + this.comBelzierCircle(this.itemIndex, true) / 2.0)*3.25).toString() +
+                               " Q" + ((this.computeWidth(this.itemIndex) / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25).toString() + " " + ((this.model.getHeight() / 2.0 + this.comBelzierCircle(this.itemIndex, false) / 2.0)*3.25).toString() + " Z")
+                               .fill(this.model.getSpringColor())
 
                             Circle(
                                 width: this.comBelzierCircle(this.itemIndex, true),

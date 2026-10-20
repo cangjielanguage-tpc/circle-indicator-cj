@@ -50,7 +50,7 @@ public class FixTabsIndicator {
                 fontSize: this.model.getUnselectedTextSize(),
                 fontColor: this.model.getUnselectedTextColor()
             )
-            this.tabs.append(temp)
+            this.tabs.add(temp)
         }
     }
 

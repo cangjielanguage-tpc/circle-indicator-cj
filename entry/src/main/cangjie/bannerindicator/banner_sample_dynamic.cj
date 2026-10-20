@@ -8,7 +8,7 @@ import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
 import ohos.state_macro_manage.r
 
-let iconArrs: Array<CJResource> = [@r(app.media.p1), @r(app.media.p2), @r(app.media.p3), @r(app.media.p4)];
+let iconArrs: Array<AppResource> = [@r(app.media.p1), @r(app.media.p2), @r(app.media.p3), @r(app.media.p4)];
 
 @Entry
 @Component
@@ -22,7 +22,7 @@ class BannerSampleDynamic {
     @State
     var enable: Bool = true
     @State
-    var arr: Array<CJResource> = []
+    var arr: Array<AppResource> = []
 
     protected override func aboutToAppear(): Unit {
         this.arr = iconArrs
@@ -38,7 +38,7 @@ class BannerSampleDynamic {
         Flex(FlexParams (direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center) ) {
             Stack(Alignment.Bottom ) {
                 Swiper(this.swiperController) {
-                     ForEach(this.arr, itemGeneratorFunc: {item: CJResource, _: Int64 =>
+                     ForEach(this.arr, itemGeneratorFunc: {item: AppResource, _: Int64 =>
                          Image(item)
                           .objectFit(ImageFit.Cover)
                           .width(100.percent)

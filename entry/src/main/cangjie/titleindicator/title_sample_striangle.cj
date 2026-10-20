@@ -49,11 +49,11 @@ public class TitlesSampleTriangle {
   protected override func aboutToAppear(): Unit {
     this.model
       .setBackgroundColor(Color(0xffcccccc))
-      .setFooterIndicatorStyle(IndicatorStyle.TRIANGLE)
+      .setFooterIndicatorStyle(TitleIndicatorStyle.TRIANGLE)
   }
 
   func calcText(text: String): String {
-    var arr: Array<String> = Array<String>(20, item: text)
+    var arr: Array<String> = Array<String>(20, repeat: text)
     return String.join(arr)
   }
 }

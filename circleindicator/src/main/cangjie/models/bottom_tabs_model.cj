@@ -29,7 +29,7 @@ public class BottomTabsModel {
 
     private var textNormalSize: Float64 = DEFAULT_UNSELECT_TEXT_SIZE
 
-    private var centerView: ?CJResource  = Option<CJResource>.None
+    private var centerView: ?AppResource  = Option<AppResource>.None
 
     private var centerViewWidth: Float64 = DEFAULT_CENTER_VIEW_WIDTH
 
@@ -62,7 +62,7 @@ public class BottomTabsModel {
         this.tabsController = tabsController
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(Length(Float64(Float32(displayClass.width) ), unitType: LengthType.px)).getOrThrow().value
+            this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -86,8 +86,9 @@ public class BottomTabsModel {
 
     public func setWidth(width: Float64): BottomTabsModel {
         let displayClass: Display = getDefaultDisplaySync()
-        if(width <= 0.0 || width > px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value) {
-            this.width = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        let w: Float64 = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
+        if(width <= 0.0 || width > w) {
+            this.width = w
         } else {
             this.width = width
         }
@@ -126,11 +127,11 @@ public class BottomTabsModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 
@@ -155,14 +156,14 @@ public class BottomTabsModel {
         return this.clickCallback
     }
 
-    public func setCenterImage(url: CJResource, width: Float64, height: Float64): BottomTabsModel {
+    public func setCenterImage(url: AppResource, width: Float64, height: Float64): BottomTabsModel {
         this.centerView = url
         this.centerViewWidth = width
         this.centerViewHeight = height
         return this
     }
 
-    public func getCenterImage(): ?CJResource {
+    public func getCenterImage(): ?AppResource {
         return this.centerView
     }
 

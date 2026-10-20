@@ -3,11 +3,7 @@
  */
 package ohos_app_cangjie_entry.scrolltabsindicator
 
-import ohos.state_macro_manage.Entry
-import ohos.state_macro_manage.Component
-import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
-import ohos.state_macro_manage.Builder
+import ohos.state_macro_manage.*
 
 @Entry
 @Component
