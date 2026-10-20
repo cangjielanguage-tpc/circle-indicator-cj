@@ -56,7 +56,7 @@ public class TitleModel {
     @Publish
     var linePosition: LinePosition = LinePosition.BOTTOM
     @Publish
-    var footerIndicatorStyle: IndicatorStyle = IndicatorStyle.UNDERLINE
+    var footerTitleIndicatorStyle: TitleIndicatorStyle = TitleIndicatorStyle.UNDERLINE
     @Publish
     var footerColor: Color = Color(0xFF33B5E5)
 
@@ -114,11 +114,11 @@ public class TitleModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 
@@ -183,13 +183,13 @@ public class TitleModel {
         return this.footerIndicatorPadding
     }
 
-    public func setFooterIndicatorStyle(indicatorStyle: IndicatorStyle): TitleModel {
-        this.footerIndicatorStyle = indicatorStyle
+    public func setFooterIndicatorStyle(TitleIndicatorStyle: TitleIndicatorStyle): TitleModel {
+        this.footerTitleIndicatorStyle = TitleIndicatorStyle
         return this
     }
 
-    public func getFooterIndicatorStyle(): IndicatorStyle {
-        return this.footerIndicatorStyle
+    public func getFooterTitleIndicatorStyle(): TitleIndicatorStyle {
+        return this.footerTitleIndicatorStyle
     }
 
     public func setLinePosition(linePosition: LinePosition): TitleModel {
@@ -315,12 +315,12 @@ public class Bounds {
     }
 }
 
-public enum IndicatorStyle {
+public enum TitleIndicatorStyle {
     | NONE
     | TRIANGLE
     | UNDERLINE
 
-    public operator func ==(b: IndicatorStyle): Bool {
+    public operator func ==(b: TitleIndicatorStyle): Bool {
         match ((this, b)) {
             case (NONE, NONE) => true
             case (TRIANGLE, TRIANGLE) => true
@@ -329,7 +329,7 @@ public enum IndicatorStyle {
         }
     }
 
-    public operator func !=(b: IndicatorStyle): Bool {
+    public operator func !=(b: TitleIndicatorStyle): Bool {
         return !(this == b)
     }
 

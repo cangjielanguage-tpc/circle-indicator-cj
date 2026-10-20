@@ -9,9 +9,9 @@ import ohos.state_manage.*
 @Observed
 public class IconItem {
     @Publish
-    public var normal: ?CJResource = Option<CJResource>.None
+    public var normal: ?AppResource = Option<AppResource>.None
     @Publish
-    public var selected: ?CJResource = Option<CJResource>.None
+    public var selected: ?AppResource = Option<AppResource>.None
     @Publish
     public var index: Int64 = 0
 }
@@ -82,11 +82,11 @@ public class IconModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 

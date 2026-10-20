@@ -11,7 +11,7 @@ public class  TabInfo {
     public var fontColor: Color
     public var iconSize: Float64
     public var isCenterView: Bool
-    public var src: ?CJResource
+    public var src: ?AppResource
 
     public init(
         index!: Int64 = 0,
@@ -21,7 +21,7 @@ public class  TabInfo {
         fontColor!: Color = Color.WHITE,
         iconSize!: Float64 = 0.0,
         isCenterView!: Bool = false,
-        src!: ?CJResource = None) {
+        src!: ?AppResource = None) {
             this.index = index
             this.text = text
             this.tab = tab

@@ -238,21 +238,13 @@ public class  MagicScrollTabsIndicator {
         if (this.indicatorOffset > 0.0 && this.indicatorOffset > 0.0 && idx > 0) {
             nextLeftX = this.scrollExtra(idx - 1, onOffset: true) - this.computeWidth1(idx - 1) / 2.0
             //todo interpolate
-//            let rightCurveOffset: Float64 = if(this.model.getRightCurve().isSome()) {
-//                this.model.getRightCurve()().interpolate(abs(this.indicatorOffset / this.model.getViewWidth()))
-//            } else {
-//                abs(this.indicatorOffset / this.model.getViewWidth())
-//            }
+
 
             sum -= (leftX - nextLeftX)/* * rightCurveOffset*/
         } else if (this.indicatorOffset < 0.0 && idx < this.titles.size - 1) {
             nextLeftX = this.scrollExtra(idx + 1, onOffset: true) - this.computeWidth1(idx + 1) / 2.0
             //todo interpolate
-//            let leftCurveOffset: Float64 = if(this.model.getLeftCurve().isSome()) {
-//                this.model.getLeftCurve()().interpolate(abs(this.indicatorOffset / this.model.getViewWidth()))
-//            } else {
-//                abs(this.indicatorOffset / this.model.getViewWidth())
-//            }
+
             sum -= (leftX - nextLeftX)/* * leftCurveOffset*/
         }
         sum -= this.computeWidth1(idx) / 2.0
@@ -332,15 +324,7 @@ public class  MagicScrollTabsIndicator {
           } else if (this.model.getCursorType() == TabCursorType.TRIANGLE) {
             Stack( if(this.model.isReverse()) { Alignment.Top}else { Alignment.Bottom} ) {
                 //todo   Polygon
-//              Polygon( width: this.model.getTriangleWidth(), height: this.model.getTriangleHeight() )
-//                .points(if(this.model.isReverse()) { [[0, 0], [this.model.getTriangleWidth() / 2, this.model.getTriangleHeight()], [this.model.getTriangleWidth(), 0]]} else {
-//                   [
-//                      [0, this.model.getTriangleHeight()],
-//                      [this.model.getTriangleWidth() / 2, 0],
-//                      [this.model.getTriangleWidth(), this.model.getTriangleHeight()]
-//                    ]
-//                })
-//                .fill(this.model.getStrokeColor())
+
             }
             .width(this.model.getTriangleWidth())
             .height(100.percent)
@@ -364,6 +348,8 @@ public class  MagicScrollTabsIndicator {
       this.index = idx
       this.model.setClickChange(false)
       this.model.getClickListener()(this.index)
+      Hilog.error(0,"","1-data-----${data}")
+      Hilog.error(0,"","1-fixed-----${fixed}")
     })
   }
 
@@ -409,40 +395,7 @@ public class  MagicScrollTabsIndicator {
                         // 贝塞尔线条指示器
                         Stack(Alignment.Center) {
                             //todo Path
-//                          Path().width(100.percent).height(100.percent).commands(
-//                            "M" + vp2px(this.computeWidth(this.index) - this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0)
-//                            + " L" + vp2px(this.computeWidth(this.index) - this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0 - this.comBelzierCircle(this.index, false) / 2.0)
-//                            + " Q" + vp2px(this.computeWidth(this.index) / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0 - this.comBelzierCircle(this.index, true) / 2.0)
-//                            + " L" + vp2px(this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0 + this.comBelzierCircle(this.index, true) / 2.0)
-//                            + " Q" + vp2px(this.computeWidth(this.index) / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.computeWidth(this.index) - this.model.getMaxCircleRadius() / 2.0)
-//                            + " " + vp2px(this.model.getMaxCircleRadius() / 2.0 + this.comBelzierCircle(this.index, false) / 2.0)
-//                            + " Z")
-//                            .fill(this.comLineColor(this.index))
-//
-//                          Circle(
-//                            width: this.comBelzierCircle(this.index, true),
-//                            height: this.comBelzierCircle(this.index, true)
-//                          )
-//                            .markAnchor( x: (this.computeWidth(this.index) - this.model.getMaxCircleRadius()) / 2.0, y: 0.0 )
-//                            .fill(this.comLineColor(this.index))
-//
-//                          Circle(
-//                            width: this.comBelzierCircle(this.index, false),
-//                            height: this.comBelzierCircle(this.index, false)
-//                          )
-//                            .markAnchor(
-//                              x: -(this.computeWidth(this.index) - this.model.getMaxCircleRadius()) / 2.0,
-//                              y: 0.0
-//                            )
-//                            .fill(this.comLineColor(this.index))
+
                         }
                         .height(this.model.getMaxCircleRadius())
                         .width(this.computeWidth(this.index))
@@ -471,17 +424,7 @@ public class  MagicScrollTabsIndicator {
                         // 三角形指示器
                         Stack(if(this.model.isReverse()) { Alignment.Top}else { Alignment.Bottom}  ) {
                           // todo Polygon
-//                          Polygon( width: this.model.getTriangleWidth(), height: this.model.getTriangleHeight() )
-//                            .points(if(this.model.isReverse()) {
-//                                [[0, 0], [this.model.getTriangleWidth() / 2, this.model.getTriangleHeight()], [this.model.getTriangleWidth(), 0]]
-//                            } else {
-//                                [
-//                                  [0, this.model.getTriangleHeight()],
-//                                  [this.model.getTriangleWidth() / 2, 0],
-//                                  [this.model.getTriangleWidth(), this.model.getTriangleHeight()]
-//                                ]
-//                            })
-//                            .fill(this.model.getStrokeColor())
+
                         }
                         .width(this.model.getTriangleWidth())
                         .height(100.percent)

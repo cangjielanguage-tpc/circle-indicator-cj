@@ -67,6 +67,7 @@ public class BannerIndicator {
     }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int32) {
+        Hilog.error(0,"","1---${currentIndex}")
         this.fadeTimeoutId.cancel()
         this.playIntervalId.cancel()
         this.flingTimeoutId.cancel()
@@ -222,7 +223,7 @@ public class BannerIndicator {
                 }else if(this.count == 0 || this.count < 0){
                     0.percent
                 } else {
-                    Length(Float64(100 / this.count),unitType: LengthType.percent)
+                    Float64(100 / this.count).percent
                 })
                 .fill(this.model.getColor())
                 .opacity(this.indicatorOpacity)

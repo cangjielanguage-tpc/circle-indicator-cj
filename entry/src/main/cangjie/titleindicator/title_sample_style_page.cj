@@ -51,13 +51,13 @@ public class TitlesSampleStyled {
       .setBackgroundColor(Color(0x18FF0000))
       .setFooterColor(Color(0xFFAA2222))
       .setFooterIndicatorHeight(3.0)
-      .setFooterIndicatorStyle(IndicatorStyle.UNDERLINE)
+      .setFooterIndicatorStyle(TitleIndicatorStyle.UNDERLINE)
       .setSelectedColor(Color(0xFF000000))
       .setFooterLineHeight(1.0)
   }
 
   func calcText(text: String): String {
-    var arr: Array<String> = Array<String>(20, item: text)
+    var arr: Array<String> = Array<String>(20, repeat: text)
     return String.join(arr)
   }
 }

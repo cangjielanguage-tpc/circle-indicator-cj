@@ -46,9 +46,7 @@ public class BannerModel {
         this.swiperController = swiperController
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(
-                Length(Float64(Float32(displayClass.width)/* / displayClass.densityPixels)*/), unitType: LengthType.px)).
-                getOrThrow().value
+            this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -86,11 +84,11 @@ public class BannerModel {
         return this.swiperController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit): Unit  {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int32): Unit  {
         this.onPageTouch(event, currentIndex)
     }
 

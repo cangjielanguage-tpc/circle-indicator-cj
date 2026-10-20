@@ -25,8 +25,8 @@ public class TriangularModel {
     var mLineColor: Color = Color(0x00ffffff)
     @Publish
     var mReverse: Bool = false
-//    @Publish
-//    var mStartInterpolator: ?ICurve = Option<ICurve>.None
+    @Publish
+    public var mStartInterpolator: ?ICurve = Option<ICurve>.None
 
     //--------------------------------------------------
     var tabsController: ?TabsController = Option<TabsController>.None
@@ -39,10 +39,10 @@ public class TriangularModel {
     private var changeListener: ?(index: Int64) -> Unit = None
 
     public func setController(controller: ?TabsController): TriangularModel {
-        this.tabsController = tabsController
+        this.tabsController = controller
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(Length(Float64(Float32(displayClass.width) /* / displayClass.densityPixels)*/ ), unitType: LengthType.px)).getOrThrow().value
+            this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -82,11 +82,11 @@ public class TriangularModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 
@@ -146,13 +146,13 @@ public class TriangularModel {
         return this
     }
 
-//    public func getInterpolator(): ICurve {
-//        return mStartInterpolator
-//    }
-//
-//    public func setInterpolator(startInterpolator: ICurve): TriangularModel {
-//        this.mStartInterpolator = startInterpolator
-//        return this
-//    }
+    public func getInterpolator(): ?ICurve {
+        return mStartInterpolator
+    }
+
+    public func setInterpolator(startInterpolator: ICurve): TriangularModel {
+        this.mStartInterpolator = startInterpolator
+        return this
+    }
 
 }

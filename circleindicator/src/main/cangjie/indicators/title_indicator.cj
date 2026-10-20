@@ -43,8 +43,8 @@ public class TitleIndicator {
     var titles: Array<String> = []
     func onTitlesUpdate() {
         if (this.listBounds.size != this.titles.size) {
-            this.listBounds = ObservedArray<Bounds>(Array<Bounds>(this.titles.size, item: Bounds().setBounds(0.0, 0.0, 0.0, 0.0)))
-            this.horizontalVpOffsets = ObservedArray<Float64>(Array<Float64>(this.titles.size, item: 0.0))
+            this.listBounds = ObservedArray<Bounds>(Array<Bounds>(this.titles.size, repeat: Bounds().setBounds(0.0, 0.0, 0.0, 0.0)))
+            this.horizontalVpOffsets = ObservedArray<Float64>(Array<Float64>(this.titles.size, repeat: 0.0))
         }
     }
     @State
@@ -151,6 +151,7 @@ public class TitleIndicator {
     }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int64, fromIndicator!: Bool = false) {
+        Hilog.error(0,"","1---${fromIndicator}")
         match (event.eventType) {
         	case TouchType.Down =>
                 this.startX = (event.changedTouches[0].x)
@@ -201,8 +202,8 @@ public class TitleIndicator {
     }
 
     protected override func aboutToAppear(): Unit {
-        this.listBounds = ObservedArray<Bounds>(Array<Bounds>(this.titles.size, item: Bounds().setBounds(0.0, 0.0, 0.0, 0.0)))
-        this.horizontalVpOffsets = ObservedArray<Float64>(Array<Float64>(this.titles.size, item: 0.0))
+        this.listBounds = ObservedArray<Bounds>(Array<Bounds>(this.titles.size, repeat: Bounds().setBounds(0.0, 0.0, 0.0, 0.0)))
+        this.horizontalVpOffsets = ObservedArray<Float64>(Array<Float64>(this.titles.size, repeat: 0.0))
         this.originalIndex = this.itemIndex
         this.originalOffset = 0.0
         this.movedDuringTouch = false
@@ -218,19 +219,19 @@ public class TitleIndicator {
     @Builder
     func triangleIndicator(isTop: Bool) {
     if (isTop) {
-//        Path()
-//        .fill(this.model.getFooterColor())
-//        .width(this.model.getFooterIndicatorHeight() * 2.0)
-//        .height(this.model.getFooterIndicatorHeight())
-//        .commands('M0 0 H' + vp2px((this.model.getFooterIndicatorHeight() * 2.0).vp)().value +' L'
-//        + vp2px(this.model.getFooterIndicatorHeight().vp)().value + ' ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value + ' Z')
+        Path()
+        .fill(this.model.getFooterColor())
+        .width(this.model.getFooterIndicatorHeight() * 2.0)
+        .height(this.model.getFooterIndicatorHeight())
+        .commands('M0 0 H' + vp2px((this.model.getFooterIndicatorHeight() * 2.0).vp)().value.toString() +' L'
+        + vp2px(this.model.getFooterIndicatorHeight().vp)().value.toString() + ' ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value.toString() + ' Z')
     } else {
-//        Path()
-//        .fill(this.model.getFooterColor())
-//        .width(this.model.getFooterIndicatorHeight() * 2.0)
-//        .height(this.model.getFooterIndicatorHeight())
-//        .commands('M0 ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value + ' L' + vp2px(this.model.getFooterIndicatorHeight().vp)().value
-//        + ' 0 L' + vp2px((this.model.getFooterIndicatorHeight() * 2.0).vp)().value + ' ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value + ' Z')
+        Path()
+        .fill(this.model.getFooterColor())
+        .width(this.model.getFooterIndicatorHeight() * 2.0)
+        .height(this.model.getFooterIndicatorHeight())
+        .commands('M0 ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value.toString() + ' L' + vp2px(this.model.getFooterIndicatorHeight().vp)().value.toString()
+        + ' 0 L' + vp2px((this.model.getFooterIndicatorHeight() * 2.0).vp)().value.toString() + ' ' + vp2px(this.model.getFooterIndicatorHeight().vp)().value.toString() + ' Z')
         }
     }
 
@@ -252,9 +253,9 @@ public class TitleIndicator {
             // 顶部 indicator 区域
             if (this.model.getLinePosition() == LinePosition.TOP) {
                 Rect().fill(this.model.getFooterColor()).width(100.percent).height(this.model.getFooterLineHeight())
-                if (this.model.getFooterIndicatorStyle() == IndicatorStyle.TRIANGLE) {
+                if (this.model.getFooterTitleIndicatorStyle() == TitleIndicatorStyle.TRIANGLE) {
                     this.triangleIndicator(true)
-                } else if (this.model.getFooterIndicatorStyle() == IndicatorStyle.UNDERLINE) {
+                } else if (this.model.getFooterTitleIndicatorStyle() == TitleIndicatorStyle.UNDERLINE) {
                     this.underlineIndicator()
                 }
             }
@@ -282,17 +283,15 @@ public class TitleIndicator {
                     .translate( x: this.horizontalVpOffsets[idx] )
                 })
             }
-//            .onTouch({event: TouchEvent =>
-//                this.onIndicatorTouch(event, this.originalIndex, fromIndicator: true)
-//            })
+
             .margin( top: this.model.getTopPadding(), bottom: this.model.getFooterIndicatorPadding() )
             .width(100.percent)
 
             // 底部indicator 区域
             if (this.model.getLinePosition() == LinePosition.BOTTOM) {
-                if (this.model.getFooterIndicatorStyle() == IndicatorStyle.TRIANGLE) {
+                if (this.model.getFooterTitleIndicatorStyle() == TitleIndicatorStyle.TRIANGLE) {
                     this.triangleIndicator(false)
-                } else if (this.model.getFooterIndicatorStyle() == IndicatorStyle.UNDERLINE) {
+                } else if (this.model.getFooterTitleIndicatorStyle() == TitleIndicatorStyle.UNDERLINE) {
                     this.underlineIndicator()
                 }
                Rect().fill(this.model.getFooterColor()).width(100.percent).height(this.model.getFooterLineHeight())
@@ -304,7 +303,7 @@ public class TitleIndicator {
                      this.model.getTopPadding() +
                     evaluateTextHeight(this.model.getTextSize()) +
                     this.model.getFooterIndicatorPadding() +
-                   (if(this.model.getFooterIndicatorStyle() == IndicatorStyle.NONE) {0.0 } else { this.model.getFooterIndicatorHeight()}) +
+                   (if(this.model.getFooterTitleIndicatorStyle() == TitleIndicatorStyle.NONE) {0.0 } else { this.model.getFooterIndicatorHeight()}) +
                     this.model.getFooterLineHeight() // 总高度分五部分 顶部padding、文字区高度、文字区与footer间padding、footer滑块高度、footer底线高度
                 }else {
                     this.model.getHeight()

@@ -83,7 +83,7 @@ public class CircleModel {
         this.tabsController = controller
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(Length(Float64(Float32(displayClass.width) /* / displayClass.densityPixels)*/ ), unitType: LengthType.px)).getOrThrow().value
+            this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -103,7 +103,7 @@ public class CircleModel {
 
     public func setWidth(width: Float64): CircleModel {
         let displayClass: Display = getDefaultDisplaySync()
-        let maxWidth = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        let maxWidth = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         if(width <= 0.0 || width >= maxWidth) {
             this.width = maxWidth
         } else {
@@ -130,11 +130,11 @@ public class CircleModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 

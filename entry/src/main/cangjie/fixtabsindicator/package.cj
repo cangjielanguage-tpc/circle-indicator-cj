@@ -3,11 +3,12 @@
  */
 package ohos_app_cangjie_entry.fixtabsindicator
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
+//internal import ohos.base.*
+//internal import ohos.component.*
+//internal import ohos.state_manage.*
+internal import kit.UIKit.*
 internal import ohos.router.Router
-internal import cj_res_entry.app
+internal import ohos.resource_manager.*
 internal import ohos.hilog.Hilog
 
 internal import circleindicator.indicators.FixTabsIndicator

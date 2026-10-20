@@ -29,12 +29,7 @@ public class MeasurableText {
             Scroll(this.scroller) {
                 Row() {
                     Stack() {
-//                        Text(this.text)
-//                        .fontSize(this.model.getFontSize())
-//                        .fontWeight(this.model.getFontWeight())
-//                        .fontColor(this.model.getTextColor())
-//                        .fontFamily(this.model.getFontFamily())
-//                        .opacity(this.model.getCenterOffset())
+
                         Text(this.text)
                         .fontSize(this.model.getFontSize())
                         .fontWeight(this.model.getFontWeight())
@@ -48,15 +43,7 @@ public class MeasurableText {
             .scrollable(ScrollDirection.Horizontal)
             .height(evaluateTextHeight(this.model.getFontSize()))
             .width(this.textWidth)
-//            .onScrollEnd(
-//                {
-//                => if (this.textWidth != this.scroller.currentOffset().xOffset) {
-//                    this.textWidth = this.scroller.currentOffset().xOffset
-//                    this.measured = true
-//                    this.model.getMeasuredListener()(this.model.key, this.textWidth,
-//                        evaluateTextHeight(this.model.getFontSize()))
-//                }
-//            }).scrollBar(BarState.Off)
+
         }.enabled(false)
     }
 
@@ -132,7 +119,7 @@ public class MeasurableTextModel {
         return this
     }
 
-    public func getCenterOffset() {
+    public func getCenterOffset(): Float64 {
         return this.centerOffset
     }
 
